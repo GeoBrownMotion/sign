@@ -1,0 +1,27 @@
+{
+  "model": "mlp_kd",
+  "dataset": "malnet",
+  "description": "Feature-only MLP student distilled GLNN-style (Zhang et al., ICLR 2022): soft targets on every node the teacher sees (graph tasks: training graphs, optionally teacher-labelled perturbed copies); teacher, lambda, T and optimiser settings chosen by the shared 40-config search; BatchNorm folded into the exported Linear layers. Code: sign_verification/python/glnn_kd.py, glnn_run.py, glnn_graph.py.",
+  "lr": 0.005,
+  "weight_decay": 0.0,
+  "dropout": 0.2,
+  "width": 2,
+  "norm": "batch",
+  "kind": "kd",
+  "teacher": "gcn",
+  "lam": 0.2,
+  "temp": 2.0,
+  "val_metric": 0.862000048160553,
+  "best_epoch": 397,
+  "epochs": 447,
+  "val": 0.862000048160553,
+  "test": 0.8110000491142273,
+  "val_loss": 0.4870286285877228,
+  "refit": {
+    "val": 0.862000048160553,
+    "test": 0.8110000491142273,
+    "val_loss": 0.4870286285877228
+  },
+  "export_metric": 0.875,
+  "fold_gap": 3.2186508178710938e-06
+}

@@ -1,16 +1,27 @@
 {
-  "model": "node_mlp_kd",
-  "val_f1": 0.535247,
-  "seed": 8,
-  "hparams": {
-    "lr": 0.005,
-    "weight_decay": 0.0,
-    "max_epochs": 2000,
-    "patience": 50,
-    "eval_freq": 5,
-    "batch_size": 2,
-    "lambda": 0.5,
-    "temperature": 4.0,
-    "hidden": 512
-  }
+  "model": "mlp_kd",
+  "dataset": "ppi",
+  "description": "Feature-only MLP student distilled GLNN-style (Zhang et al., ICLR 2022): soft targets on every node the teacher sees (graph tasks: training graphs, optionally teacher-labelled perturbed copies); teacher, lambda, T and optimiser settings chosen by the shared 40-config search; BatchNorm folded into the exported Linear layers. Code: sign_verification/python/glnn_kd.py, glnn_run.py, glnn_graph.py.",
+  "kind": "kd",
+  "teacher": "gat",
+  "lam": 0.0,
+  "temp": 1.0,
+  "lr": 0.005,
+  "weight_decay": 0.0,
+  "dropout": 0.2,
+  "width": 2,
+  "norm": "batch",
+  "val_metric": 0.5444091824910482,
+  "best_epoch": 29,
+  "epochs": 79,
+  "val": 0.5444091824910482,
+  "test": 0.5540145497420065,
+  "val_loss": 0.4768082797527313,
+  "refit": {
+    "val": 0.5444091824910482,
+    "test": 0.5540145497420065,
+    "val_loss": 0.4768082797527313
+  },
+  "export_metric": 0.5453990024280921,
+  "fold_gap": 3.814697265625e-06
 }

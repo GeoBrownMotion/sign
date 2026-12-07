@@ -1,0 +1,11 @@
+{
+  "model": "sign_p3_s1_t0",
+  "dataset": "ogbn_products",
+  "description": "SIGN(3,1,0) on ogbn_products; code: sign_verification/python/train_products.py / train_products_gcn.py / train_products_fair.py",
+  "seed": 8,
+  "params": 805935,
+  "val_acc": 0.9223609566688538,
+  "val_macro_f1": 0.5778249409491442,
+  "test_acc": 0.7615950107574463,
+  "test_macro_f1": 0.3543829846320852
+}

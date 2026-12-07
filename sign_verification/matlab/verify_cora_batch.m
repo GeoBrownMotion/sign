@@ -3,7 +3,11 @@ function [rows, run_info] = verify_cora_batch(cfg)
 
     setup_cora(cfg.cora_root);
     [net, net_info] = load_cora_network_from_json(cfg.model_json);
-    data = load_gnn_data_export(cfg.data_json);
+    if isfield(cfg, 'data_table') && ~isempty(cfg.data_table)
+        data = cfg.data_table;  % preloaded rows, used by the per-sample timeout driver
+    else
+        data = load_gnn_data_export(cfg.data_json);
+    end
 
     fprintf('[cora] Imported network: %s (%s, task=%s)\n', ...
         cfg.model_json, net_info.model_family, net_info.task_level);
@@ -36,8 +40,18 @@ function [rows, run_info] = verify_cora_batch(cfg)
 
         [graph_info, eval_net, options] = aux_prepare_sample_context(cfg, net, net_info, sample);
 
+        % Pool-first MLP/SIGN on large graphs: verify over z = P*vec(X), with the
+        % mapped input set reduced to a fixed generator order.
+        use_flat = isfield(cfg, 'pooled_flat_order') && ~isempty(cfg.pooled_flat_order) && ...
+            ~strcmp(net_info.model_family, 'gcn');
+        net_input = sample.x0_vec;
+        if use_flat
+            [eval_net, P] = build_pooled_flat_problem(net_info, sample.X_nodes, sample.edge_index);
+            net_input = P * sample.x0_vec;
+        end
+
         eval_net.reset();
-        clean_scores = double(eval_net.evaluate(sample.x0_vec, options));
+        clean_scores = double(eval_net.evaluate(net_input, options));
         clean_scores = clean_scores(:);
         [~, clean_idx] = max(clean_scores);
         y_clean_pred = clean_idx - 1;
@@ -56,15 +70,28 @@ function [rows, run_info] = verify_cora_batch(cfg)
 
         for eps_value = cfg.eps_list
             options.nn.feature_eps = eps_value;
-            [~, X_set, input_info] = build_cora_feature_set(sample.X_nodes, eps_value);
             spec = build_cora_classification_spec(numel(clean_scores), sample.y_true, cfg.spec_margin);
+            num_falsifier = cfg.falsifier_samples;
+            if use_flat
+                Z = reduce(zonotope(net_input, eps_value * P), 'girard', cfg.pooled_flat_order);
+                X_set = polyZonotope(center(Z), generators(Z));
+                input_info = struct('input_set_type', 'reduced_zonotope');
+                num_falsifier = 0;  % witnesses must be sampled in X space, below
+            else
+                [~, X_set, input_info] = build_cora_feature_set(sample.X_nodes, eps_value);
+            end
 
             fprintf('[cora] sample=%d eps=%.6g spec=%s\n', ...
                 sample.sample_id, eps_value, spec.type);
             eval_net.reset();
             case_result = run_cora_verification_case( ...
-                eval_net, sample.x0_vec, X_set, options, spec, clean_scores, ...
-                clean_correct, cfg.falsifier_samples);
+                eval_net, net_input, X_set, options, spec, clean_scores, ...
+                clean_correct, num_falsifier);
+
+            if use_flat && strcmp(case_result.status, 'UNKNOWN')
+                case_result = aux_falsify_in_x_space(case_result, eval_net, P, ...
+                    sample.x0_vec, eps_value, options, spec, cfg.falsifier_samples);
+            end
 
             rows(row_idx) = aux_make_row(cfg, net_info, sample, eps_value, ...
                 case_result.status, case_result.status_reason, ...
@@ -106,6 +133,10 @@ function [graph_info, eval_net, options] = aux_prepare_sample_context(cfg, net, 
     % Reusing activation bounds across different graphs/samples can create
     % inconsistent intervals in this CORA version.
     options.nn.reuse_bounds = false;
+    if isfield(cfg, 'add_approx_error_to_GI')
+        % Needed on disconnected graphs, where CORA's default errors out.
+        options.nn.add_approx_error_to_GI = cfg.add_approx_error_to_GI;
+    end
 
     if strcmp(net_info.model_family, 'sign') || strcmp(net_info.input_mode, 'sign_pooled_vector')
         [eval_net, ~] = build_cora_sign_network_for_sample(net_info, sample.X_nodes, sample.edge_index);
@@ -117,6 +148,27 @@ function [graph_info, eval_net, options] = aux_prepare_sample_context(cfg, net, 
     options.nn.idx_pert_edges = [];
     options.nn.invsqrt_order = 2;
     eval_net = net;
+end
+
+
+function result = aux_falsify_in_x_space(result, net, P, x0, eps_value, options, spec, num_samples)
+    for k = 1:num_samples
+        if mod(k, 2) == 0
+            candidate = x0 + eps_value * sign(rand(size(x0)) - 0.5);
+        else
+            candidate = x0 + eps_value * (2 * rand(size(x0)) - 1);
+        end
+        scores = double(net.evaluate(P * candidate, options));
+        slack = spec.A * scores(:) - spec.b;
+        if any(slack > 0)
+            result.status = 'FALSIFIED';
+            result.status_reason = 'A sampled witness violates the target-label specification.';
+            result.margin_lb = -max(slack);
+            result.counterexample_available = 1;
+            result.counterexample = candidate;
+            return;
+        end
+    end
 end
 
 

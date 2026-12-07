@@ -1,0 +1,16 @@
+{
+  "model": "mlp_fair_k4",
+  "dataset": "malnet",
+  "metric": "accuracy",
+  "perturbed_results": {
+    "clean": 0.804,
+    "edge_frac0.001": 0.794,
+    "edge_frac0.005": 0.806,
+    "edge_frac0.01": 0.81,
+    "edge_frac0.05": 0.694,
+    "feat_eps0.001": 0.804,
+    "feat_eps0.005": 0.804,
+    "feat_eps0.01": 0.804,
+    "feat_eps0.05": 0.802
+  }
+}

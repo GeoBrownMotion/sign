@@ -46,6 +46,7 @@ function [net_sample, info] = build_cora_sign_network_for_sample(net_info, X_nod
     info = struct;
     info.input_dim = size(P, 2);
     info.sign_dim = size(P, 1);
+    info.P = P;
     if use_pst
         info.num_hops = sc.p + sc.s + sc.t;
         info.operator_family = 'pst';

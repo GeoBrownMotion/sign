@@ -3,14 +3,14 @@
   "dataset": "ppi",
   "metric": "micro_f1",
   "perturbed_results": {
-    "clean": 0.5367,
-    "edge_frac0.001": 0.5367,
-    "edge_frac0.005": 0.5367,
-    "edge_frac0.01": 0.5367,
-    "edge_frac0.05": 0.5367,
-    "feat_eps0.001": 0.5367,
-    "feat_eps0.005": 0.5367,
-    "feat_eps0.01": 0.5367,
-    "feat_eps0.05": 0.5379
+    "clean": 0.5454,
+    "edge_frac0.001": 0.5454,
+    "edge_frac0.005": 0.5454,
+    "edge_frac0.01": 0.5454,
+    "edge_frac0.05": 0.5454,
+    "feat_eps0.001": 0.5454,
+    "feat_eps0.005": 0.5454,
+    "feat_eps0.01": 0.5453,
+    "feat_eps0.05": 0.5452
   }
 }

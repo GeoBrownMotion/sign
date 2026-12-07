@@ -1,0 +1,11 @@
+{
+  "model": "sign_p0_s4_t1",
+  "dataset": "malnet",
+  "description": "SIGN(0,4,1) on malnet; code: sign_verification/python/train_graph_task.py --dataset malnet",
+  "seed": 8,
+  "params": 206597,
+  "val_acc": 0.8760000467300415,
+  "val_macro_f1": 0.8754874200311779,
+  "test_acc": 0.8360000252723694,
+  "test_macro_f1": 0.8360553946312776
+}

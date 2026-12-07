@@ -1,0 +1,16 @@
+{
+  "model": "sign_p2_s2_t0",
+  "dataset": "ogbn_products",
+  "metric": "accuracy",
+  "perturbed_results": {
+    "clean": 0.9235,
+    "edge_frac0.001": 0.9235,
+    "edge_frac0.005": 0.9234,
+    "edge_frac0.01": 0.9234,
+    "edge_frac0.05": 0.9231,
+    "feat_eps0.001": 0.9235,
+    "feat_eps0.005": 0.9235,
+    "feat_eps0.01": 0.9235,
+    "feat_eps0.05": 0.9237
+  }
+}

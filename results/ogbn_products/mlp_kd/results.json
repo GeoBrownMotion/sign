@@ -1,0 +1,22 @@
+{
+  "model": "mlp_kd",
+  "dataset": "ogbn_products",
+  "description": "Feature-only MLP student distilled GLNN-style (Zhang et al., ICLR 2022): soft targets on every node the teacher sees (graph tasks: training graphs, optionally teacher-labelled perturbed copies); teacher, lambda, T and optimiser settings chosen by the shared 40-config search; BatchNorm folded into the exported Linear layers. Code: sign_verification/python/glnn_kd.py, glnn_run.py, glnn_graph.py.",
+  "lr": 0.005,
+  "weight_decay": 0.0,
+  "dropout": 0.2,
+  "width": 2,
+  "norm": "batch",
+  "kind": "kd",
+  "teacher": "sign_p2_s2",
+  "lam": 0.5,
+  "temp": 1.0,
+  "val_metric": 0.870381236076355,
+  "best_epoch": 194,
+  "epochs": 200,
+  "val": 0.870381236076355,
+  "val_loss": 0.4784511625766754,
+  "test": 0.7499704957008362,
+  "export_full_acc": 0.5025906735751295,
+  "fold_gap": 4.929958095090115e-07
+}

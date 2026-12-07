@@ -1,0 +1,11 @@
+{
+  "model": "sign_p2_s2_t0",
+  "dataset": "ogbn_products",
+  "description": "SIGN(2,2,0) on ogbn_products; code: sign_verification/python/train_products.py / train_products_gcn.py / train_products_fair.py",
+  "seed": 8,
+  "params": 805935,
+  "val_acc": 0.9235307574272156,
+  "val_macro_f1": 0.5711759264524822,
+  "test_acc": 0.7703433632850647,
+  "test_macro_f1": 0.36133993024941674
+}

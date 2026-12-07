@@ -1,0 +1,14 @@
+{
+  "model": "gcn",
+  "dataset": "malnet",
+  "description": "GCN on malnet; code: sign_verification/python/train_graph_task.py --dataset malnet",
+  "seed": 8,
+  "val_acc": 0.8800000548362732,
+  "val_macro_f1": 0.8791873539297402,
+  "test_acc": 0.8600000143051147,
+  "test_macro_f1": 0.8608224474699346,
+  "params": 50949,
+  "hidden": 128,
+  "conv": 4,
+  "lin": 1
+}

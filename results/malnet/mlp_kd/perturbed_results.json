@@ -1,0 +1,16 @@
+{
+  "model": "mlp_kd",
+  "dataset": "malnet",
+  "metric": "accuracy",
+  "perturbed_results": {
+    "clean": 0.862,
+    "edge_frac0.001": 0.86,
+    "edge_frac0.005": 0.852,
+    "edge_frac0.01": 0.848,
+    "edge_frac0.05": 0.782,
+    "feat_eps0.001": 0.862,
+    "feat_eps0.005": 0.862,
+    "feat_eps0.01": 0.862,
+    "feat_eps0.05": 0.858
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "sign_p1_s2_t2",
+  "dataset": "malnet",
+  "metric": "accuracy",
+  "perturbed_results": {
+    "clean": 0.862,
+    "edge_frac0.001": 0.854,
+    "edge_frac0.005": 0.848,
+    "edge_frac0.01": 0.858,
+    "edge_frac0.05": 0.778,
+    "feat_eps0.001": 0.862,
+    "feat_eps0.005": 0.864,
+    "feat_eps0.01": 0.866,
+    "feat_eps0.05": 0.866
+  }
+}

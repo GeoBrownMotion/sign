@@ -3,14 +3,14 @@
   "dataset": "enzymes",
   "metric": "accuracy",
   "perturbed_results": {
-    "clean": 0.7167,
-    "edge_frac0.001": 0.7167,
-    "edge_frac0.005": 0.7167,
-    "edge_frac0.01": 0.7167,
-    "edge_frac0.05": 0.7167,
-    "feat_eps0.001": 0.7167,
-    "feat_eps0.005": 0.7167,
-    "feat_eps0.01": 0.7167,
-    "feat_eps0.05": 0.7
+    "clean": 0.8167,
+    "edge_frac0.001": 0.8167,
+    "edge_frac0.005": 0.8167,
+    "edge_frac0.01": 0.8167,
+    "edge_frac0.05": 0.8167,
+    "feat_eps0.001": 0.8083,
+    "feat_eps0.005": 0.8083,
+    "feat_eps0.01": 0.8,
+    "feat_eps0.05": 0.8
   }
 }

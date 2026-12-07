@@ -1,0 +1,11 @@
+{
+  "model": "mlp",
+  "dataset": "ogbn_products",
+  "description": "MLP (raw features) on ogbn_products; code: sign_verification/python/train_products.py / train_products_gcn.py / train_products_fair.py",
+  "seed": 8,
+  "params": 601135,
+  "val_acc": 0.774355947971344,
+  "val_macro_f1": 0.3831945196643685,
+  "test_acc": 0.6255770921707153,
+  "test_macro_f1": 0.2386520651945322
+}

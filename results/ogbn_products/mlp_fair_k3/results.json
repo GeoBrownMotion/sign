@@ -1,0 +1,14 @@
+{
+  "model": "mlp_fair_k3",
+  "dataset": "ogbn_products",
+  "description": "MLP-Fair k=3 on ogbn_products; code: sign_verification/python/train_products.py / train_products_gcn.py / train_products_fair.py",
+  "seed": 8,
+  "params": 752455,
+  "val_acc": 0.7789334654808044,
+  "val_macro_f1": 0.38770056561171506,
+  "test_acc": 0.6301751732826233,
+  "test_macro_f1": 0.24394330789218602,
+  "hidden": 577,
+  "sign_k": 3,
+  "sign_params": 754735
+}

@@ -1,0 +1,15 @@
+{
+  "model": "mlp_fair_k3",
+  "dataset": "malnet",
+  "description": "MLP-Fair k=3 on malnet; code: sign_verification/python/train_graph_task.py --dataset malnet",
+  "seed": 8,
+  "val_acc": 0.8180000185966492,
+  "val_macro_f1": 0.8156773018321308,
+  "test_acc": 0.7900000214576721,
+  "test_macro_f1": 0.7886504679486853,
+  "hidden": 258,
+  "layers": 4,
+  "params": 203309,
+  "sign_k": 3,
+  "sign_params": 204037
+}

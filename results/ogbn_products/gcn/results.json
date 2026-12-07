@@ -1,0 +1,11 @@
+{
+  "model": "gcn",
+  "dataset": "ogbn_products",
+  "description": "GCN on ogbn_products; code: sign_verification/python/train_products.py / train_products_gcn.py / train_products_fair.py",
+  "seed": 8,
+  "params": 169519,
+  "val_acc": 0.9262264370918274,
+  "val_macro_f1": 0.6422930779062287,
+  "test_acc": 0.7649012207984924,
+  "test_macro_f1": 0.3723725603955739
+}

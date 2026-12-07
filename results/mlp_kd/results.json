@@ -1,20 +1,25 @@
 {
   "model": "mlp_kd",
-  "description": "Pool-first MLP with GCN knowledge distillation (GLNN framework)",
-  "hidden_channels": 256,
-  "num_layers": 4,
-  "lambda_ce": 0.5,
-  "temperature": 4,
-  "teacher": "gcn_h128_c4",
-  "val_acc": 0.716667,
-  "seed": 8,
-  "hparams": {
-    "lr": 0.003,
-    "weight_decay": 0.0,
-    "batch_size": 256,
-    "max_epochs": 20000,
-    "patience": 10,
-    "eval_freq": 100,
-    "train_split": 0.8
-  }
+  "dataset": "enzymes",
+  "description": "Feature-only MLP student distilled GLNN-style (Zhang et al., ICLR 2022): soft targets on every node the teacher sees (graph tasks: training graphs, optionally teacher-labelled perturbed copies); teacher, lambda, T and optimiser settings chosen by the shared 40-config search; BatchNorm folded into the exported Linear layers. Code: sign_verification/python/glnn_kd.py, glnn_run.py, glnn_graph.py.",
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "dropout": 0.2,
+  "width": 1,
+  "norm": "batch",
+  "kind": "kd",
+  "teacher": "gps",
+  "lam": 0.5,
+  "temp": 4.0,
+  "val_metric": 0.8166667222976685,
+  "best_epoch": 251,
+  "epochs": 301,
+  "val": 0.8166667222976685,
+  "val_loss": 1.7762184143066406,
+  "refit": {
+    "val": 0.8166667222976685,
+    "val_loss": 1.7762184143066406
+  },
+  "export_metric": "/home/qinwen/signverif/out/glnn/enzymes/inductive_aug/students/kd_top1/data_export.json",
+  "fold_gap": 5.602836608886719e-06
 }
